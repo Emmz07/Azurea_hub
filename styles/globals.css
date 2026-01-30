@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom global styles for the neon/nightclub aesthetic */
+:root{
+  --bg: #020204; /* very dark */
+  --panel: #0b0f13;
+  --neon: #00ff7f;
+  --gold: #d4af37;
+}
+
+html,body,#__next{
+  height: 100%;
+}
+
+body{
+  @apply bg-[color:var(--bg)] text-gray-200 antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto;
+}
+
+.neon-glow{
+  text-shadow: 0 0 8px rgba(0,255,127,0.25), 0 0 16px rgba(0,255,127,0.08);
+}
+
+.neon-border {
+  box-shadow: 0 2px 20px rgba(0,255,127,0.06), inset 0 0 30px rgba(0,255,127,0.03);
+}
+
+.card {
+  /* Transparent base so page background shows through */
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.04);
+  position: relative; /* establish stacking context for pseudo-element */
+  overflow: hidden; /* keep the animated gradient inside the card */
+  z-index: 0;
+}
+
+/* Animated rainbow behind the card content on hover */
+.card::before{
+  content: '';
+  position: absolute;
+  inset: -30%; /* slightly larger so blurred gradient covers edges */
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 350ms ease, transform 350ms ease;
+  /* use semi-transparent color stops so the gradient is see-through */
+  background: linear-gradient(90deg,
+    rgba(255,0,76,0.32) 0%,
+    rgba(255,122,0,0.28) 15%,
+    rgba(255,211,0,0.24) 30%,
+    rgba(60,255,107,0.28) 45%,
+    rgba(0,194,255,0.28) 60%,
+    rgba(138,0,255,0.28) 75%,
+    rgba(255,0,76,0.32) 100%);
+  background-size: 200% 100%;
+  /* slightly less blur so the colors feel see-through */
+  filter: blur(20px) saturate(110%);
+  transform: translateX(-10%);
+  will-change: opacity, transform, background-position;
+  animation: moveGradient 6s linear infinite;
+  /* blend mode lets the rainbow blend with underlying content/background */
+  mix-blend-mode: screen;
+}
+
+.card:hover::before{
+  /* keep the rainbow translucent so underlying content shows through */
+  opacity: 0.65;
+  transform: translateX(0%);
+}
+
+@keyframes moveGradient{
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  backdrop-filter: blur(6px);
+}
+
+/* Utility for subtle gold accent underline */
+.gold-underline::after{
+  content: '';
+  display: block;
+  height: 3px;
+  width: 50px;
+  background: linear-gradient(90deg,var(--gold), rgba(212,175,55,0.6));
+  margin-top: 8px;
+}
