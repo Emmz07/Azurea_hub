@@ -1,5 +1,7 @@
 # AZUREA HUB — Nightclub / Lounge Website (Next.js + Tailwind + Framer Motion)
 
+# https://azurea-hub.vercel.app/
+
 This repository is a starter scaffold for a modern, luxury lounge / nightclub website called AZUREA HUB.
 
 Features
